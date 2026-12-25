@@ -79,12 +79,12 @@
     }
     .js [data-reveal]{ opacity:1; transform:none; }
   }
-  .timeline-rail{ scroll-snap-type:x mandatory; display:flex; gap:1.25rem; overflow-x:auto; padding:2px 2px 1rem; scrollbar-color:rgba(158,212,216,.45) rgba(255,255,255,.05); }
+  .timeline-rail{ display:flex; gap:1.25rem; overflow-x:auto; padding:2px 2px 1rem; scrollbar-color:rgba(158,212,216,.45) rgba(255,255,255,.05); }
   .timeline-rail::-webkit-scrollbar{ height:6px; }
   .timeline-rail::-webkit-scrollbar-track{ background:rgba(255,255,255,.05); }
   .timeline-rail::-webkit-scrollbar-thumb{ background:rgba(158,212,216,.4); border-radius:3px; }
   .timeline-rail::-webkit-scrollbar-thumb:hover{ background:rgba(158,212,216,.7); }
-  .timeline-card{ scroll-snap-align:start; flex:0 0 300px; min-height:360px; display:flex; flex-direction:column; border:1px solid rgba(255,255,255,.10); background:var(--background); padding:1.25rem 1.25rem 1rem; transition:border-color .25s ease, transform .25s ease; }
+  .timeline-card{ flex:0 0 300px; min-height:360px; display:flex; flex-direction:column; border:1px solid rgba(255,255,255,.10); background:var(--background); padding:1.25rem 1.25rem 1rem; transition:border-color .25s ease, transform .25s ease; }
   .timeline-card:hover{ border-color:rgba(233,228,218,.22); transform:translateY(-2px); }
   .tl-head{ display:flex; align-items:baseline; justify-content:space-between; gap:1.5rem; padding-bottom:1.5rem; margin-bottom:1.5rem; border-bottom:1px solid rgba(255,255,255,.10); }
   .tl-head .num{ line-height:.85; }
@@ -1075,6 +1075,56 @@ hafizdaffaw+contact@gmail.com
     document.querySelectorAll('[data-reveal]').forEach(function (el) { revealObserver.observe(el); });
   } else {
     document.querySelectorAll('[data-reveal]').forEach(function (el) { el.classList.add('in'); });
+  }
+  /* ---------- timeline auto-scroll ---------- */
+  var rails = document.querySelectorAll('.timeline-rail');
+  var reduceMotion = ('matchMedia' in window) && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (rails.length && !reduceMotion) {
+    rails.forEach(function (rail) {
+      var cards = rail.children;
+      if (cards.length === 0) return;
+      // duplicate cards for a seamless loop
+      Array.prototype.slice.call(cards).forEach(function (card) {
+        rail.appendChild(card.cloneNode(true));
+      });
+      var half = rail.scrollWidth / 2; // width of ONE copy (original + clone)
+      if (half <= rail.clientWidth) { // not scrollable / won't overflow
+        rail.innerHTML = Array.prototype.slice.call(rail.children, 0, cards.length)
+          .map(function (c) { return c.outerHTML; }).join('');
+        return;
+      }
+      var speed = 0.55; // px per frame
+      var paused = false;
+      var visible = false;
+      var raf = null;
+      function tick() {
+        if (visible && !paused) {
+          rail.scrollLeft += speed;
+          var full = rail.scrollWidth / 2;
+          if (rail.scrollLeft >= full) rail.scrollLeft = 0;
+        }
+        raf = requestAnimationFrame(tick);
+      }
+      // pause on hover / touch (so users can inspect a card)
+      rail.addEventListener('mouseenter', function () { paused = true; });
+      rail.addEventListener('mouseleave', function () { paused = false; });
+      rail.addEventListener('touchstart', function () { paused = true; }, { passive: true });
+      rail.addEventListener('touchend', function () { paused = false; }, { passive: true });
+      rail.addEventListener('touchcancel', function () { paused = false; }, { passive: true });
+      // only animate while the rail is in view
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            visible = entry.isIntersecting;
+            if (visible && raf === null) tick();
+            else if (!visible && raf !== null) { cancelAnimationFrame(raf); raf = null; }
+          });
+        }, { threshold: 0.05 }).observe(rail);
+      } else {
+        visible = true;
+        tick();
+      }
+    });
   }
   /* safety net: never leave content hidden if a script throws */
   window.addEventListener('error', function () {
