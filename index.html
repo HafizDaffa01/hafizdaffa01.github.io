@@ -1155,7 +1155,7 @@ hafizdaffaw+contact@gmail.com
   var rails = document.querySelectorAll('.timeline-rail');
   var reduceMotion = ('matchMedia' in window) && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (rails.length && !reduceMotion) {
-    rails.forEach(function (rail) {
+    rails.forEach(function (rail, railIdx) {
       var originals = Array.prototype.slice.call(rail.children);
       if (originals.length === 0) return;
       var setHTML = originals.map(function (c) { return c.outerHTML; }).join('');
@@ -1169,15 +1169,21 @@ hafizdaffaw+contact@gmail.com
         rail.insertAdjacentHTML('beforeend', setHTML);
         copies++;
       }
+      // alternate direction: rail 1 (2026) right→left, rail 2 (2025) left→right
+      var dir = (railIdx % 2 === 0) ? -1 : 1;
+      if (dir < 0) rail.scrollLeft = setW; // start at the far edge
       var speed = 1.4; // px per frame — faster
       var paused = false;
       var visible = false;
       var raf = null;
       function tick() {
         if (visible && !paused) {
-          rail.scrollLeft += speed;
-          // reset after scrolling exactly one full set → seamless loop
-          if (rail.scrollLeft >= setW) rail.scrollLeft = 0;
+          rail.scrollLeft += speed * dir;
+          if (dir < 0) { // right → left: walk back then jump to the seam
+            if (rail.scrollLeft <= 0) rail.scrollLeft = setW;
+          } else { // left → right
+            if (rail.scrollLeft >= setW) rail.scrollLeft = 0;
+          }
         }
         raf = requestAnimationFrame(tick);
       }
