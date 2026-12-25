@@ -1280,12 +1280,21 @@ hafizdaffaw+contact@gmail.com
     var SCR = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789##$&*!?';
     function scramble(el) {
       var finalHTML = el.innerHTML;
-      var finalText = el.textContent;
-      var len = finalText.length;
+      // Total text length computed from real text nodes — the exact number of
+      // characters the scramble will produce, so it resolves 1:1 to the original.
+      var len = 0;
+      (function count() {
+        var w = document.createTreeWalker(el, 4 /* SHOW_TEXT */);
+        var n;
+        while ((n = w.nextNode())) len += n.nodeValue.length;
+      })();
       // Reserve the final layout: a hidden copy occupies space, the scrambled
       // text runs on an absolute overlay so the block never resizes / shifts.
       el.style.position = 'relative';
       el.innerHTML = '';
+      // detached template that holds the clean original content for cloning
+      var templateEl = document.createElement('span');
+      templateEl.innerHTML = finalHTML;
       var spacer = document.createElement('span');
       spacer.style.visibility = 'hidden';
       spacer.setAttribute('aria-hidden', 'true');
@@ -1299,29 +1308,33 @@ hafizdaffaw+contact@gmail.com
       el.appendChild(overlay);
       var start = null;
       var duration = 900;
-      function buildScrambled(html, settled) {
-        var out = '';
-        var charIdx = 0;
-        var i = 0;
-        while (i < html.length) {
-          if (html[i] === '<') {
-            var end = html.indexOf('>', i);
-            out += html.slice(i, end + 1);
-            i = end + 1;
-          } else {
-            if (charIdx < settled) out += finalText[charIdx];
+      // Scramble by walking text nodes in a clone: every text node's output
+      // length is guaranteed to match its original rendered length (entities
+      // like &amp; are already resolved by the browser), so the scramble keeps
+      // EXACTLY the same length as the real string and resolves to it perfectly.
+      function buildScrambled(settled) {
+        var clone = templateEl.cloneNode(true);
+        var walker = document.createTreeWalker(clone, 4 /* SHOW_TEXT */);
+        var node;
+        var globalChar = 0;
+        while ((node = walker.nextNode())) {
+          var txt = node.nodeValue;
+          var out = '';
+          for (var i = 0; i < txt.length; i++) {
+            var c = txt[i];
+            if (globalChar < settled) out += c;
             else out += SCR[Math.floor(Math.random() * SCR.length)];
-            charIdx++;
-            i++;
+            globalChar++;
           }
+          node.nodeValue = out;
         }
-        return out;
+        return clone.innerHTML;
       }
       function frame(ts) {
         if (!start) start = ts;
         var p = Math.min((ts - start) / duration, 1);
         var settled = Math.floor(p * len);
-        overlay.innerHTML = buildScrambled(finalHTML, settled);
+        overlay.innerHTML = buildScrambled(settled);
         if (p < 1) requestAnimationFrame(frame);
         else {
           // finish: restore the real content in place of spacer + overlay
