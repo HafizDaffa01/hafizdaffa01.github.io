@@ -128,7 +128,11 @@
   .hl-dot{ width:5px; height:5px; border-radius:9999px; background:var(--hl, #9ed4d8); flex-shrink:0; }
   @media (min-width:40rem){ .hl-five{ grid-template-columns:repeat(5,minmax(0,1fr)); } }
   /* ---------- homelab hotspots ---------- */
-  .hl-photo-fig{ aspect-ratio:1/1; }
+  .hl-photo-fig{ width:100%; max-width:760px; margin-inline:auto; aspect-ratio:1/1; }
+  .hl-cards{ display:grid; gap:.75rem; }
+  @media (min-width:40rem){ .hl-cards{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (min-width:64rem){ .hl-cards{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  .hl-three{ grid-template-columns:repeat(3,minmax(0,1fr)); }
   .hl-photo-fig > img{ position:absolute; inset:0; height:100%; width:100%; }
   .hl-hot{ position:absolute; left:var(--x); top:var(--y); width:var(--w); height:var(--h); z-index:5; opacity:0; pointer-events:none; transition:opacity .25s ease; }
   .hl-hot.is-on{ opacity:1; }
@@ -545,10 +549,9 @@ Architecting scalable web solutions from low-level systems to cloud infrastructu
 </div>
 <span aria-hidden="true" class="hidden font-mono text-[10px] tracking-[0.18em] text-foreground/25 md:block">/06</span>
 </div>
-<div class="grid gap-4 lg:grid-cols-[1.05fr_0.95fr] lg:items-stretch lg:gap-6">
-<div class="flex flex-col gap-4" data-reveal>
-<figure class="hl-photo-fig group relative mt-auto overflow-hidden border border-white/[0.10]">
-<img src="homelab.jpg" alt="Homelab setup: HP ProDesk SFF 600 G1 running Proxmox VE, prolink PRO700SFC UPS and Mercusys MS105G switch" width="640" height="640" loading="lazy" decoding="async" class="h-full w-full object-cover grayscale transition-[filter,transform] duration-700 group-hover:scale-[1.02] group-hover:grayscale-0" style="transition-property:filter,transform" />
+<div class="flex flex-col" data-reveal>
+<figure class="hl-photo-fig group relative overflow-hidden border border-white/[0.10]">
+<img src="homelab.jpg" alt="Homelab setup: HP ProDesk SFF 600 G1 running Proxmox VE, prolink PRO700SFC UPS and Mercusys MS105G switch" width="640" height="640" loading="lazy" decoding="async" class="h-full w-full object-cover transition-[filter,transform] duration-700" style="transition-property:filter,transform" />
 <!-- hotspots (appear on card hover) -->
 <div class="hl-hot" data-hot="server" style="--x:35%;--y:76%;--w:62%;--h:18%"><span class="hl-hot-box"></span><span class="hl-hot-label">01 · hp prodesk</span></div>
 <div class="hl-hot" data-hot="edge" style="--x:32%;--y:43%;--w:17%;--h:13%"><span class="hl-hot-box"></span><span class="hl-hot-label">orange pi zero 3</span></div>
@@ -572,7 +575,7 @@ Architecting scalable web solutions from low-level systems to cloud infrastructu
 </figcaption>
 </figure>
 </div>
-<div class="flex flex-col justify-between gap-3" data-reveal>
+<div class="hl-cards mt-6" data-reveal>
 <div class="hl-card" style="--hl:#ff6a2b" data-hot="server">
 <div class="mb-2 flex items-center justify-between gap-4">
 <div class="flex items-center gap-3">
@@ -614,7 +617,6 @@ Architecting scalable web solutions from low-level systems to cloud infrastructu
 <p class="font-mono text-[9px] uppercase tracking-[0.14em] text-foreground/35">env monitoring · alarm buzzer</p>
 </div>
 </div>
-<div class="grid gap-3 sm:grid-cols-2">
 <div class="hl-card" style="--hl:#b7c9ac" data-hot="switch">
 <div class="mb-2 flex items-center justify-between gap-4">
 <div class="flex items-center gap-3">
@@ -625,7 +627,7 @@ Architecting scalable web solutions from low-level systems to cloud infrastructu
 </div>
 </div>
 </div>
-<div class="grid grid-cols-3 gap-px bg-white/[0.10]">
+<div class="grid hl-three gap-px bg-white/[0.10]">
 <div class="hl-spec"><p class="k" data-i18n="homelab.ports">ports</p><p class="v">5</p></div>
 <div class="hl-spec"><p class="k" data-i18n="homelab.speed">speed</p><p class="v">1 Gbps</p></div>
 <div class="hl-spec"><p class="k" data-i18n="homelab.mode">mode</p><p class="v">unmanaged</p></div>
@@ -644,7 +646,6 @@ Architecting scalable web solutions from low-level systems to cloud infrastructu
 <div class="grid grid-cols-2 gap-px bg-white/[0.10]">
 <div class="hl-spec"><p class="k" data-i18n="homelab.model">model</p><p class="v">PRO700SFC</p></div>
 <div class="hl-spec"><p class="k" data-i18n="homelab.capacity">capacity</p><p class="v">650VA</p></div>
-</div>
 </div>
 </div>
 <div class="hl-card" style="--hl:#ff6a2b" data-hot="router">
@@ -666,7 +667,7 @@ Architecting scalable web solutions from low-level systems to cloud infrastructu
 </div>
 </div>
 </div>
-</div></section>
+</section>
 <!-- ══════════ PROJECTS ══════════ -->
 <section id="projects" class="relative section-py">
 <div class="section-px">
