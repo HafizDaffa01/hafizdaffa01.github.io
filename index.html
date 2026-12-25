@@ -1279,40 +1279,55 @@ hafizdaffaw+contact@gmail.com
   if (scrambles.length) {
     var SCR = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789##$&*!?';
     function scramble(el) {
-      var finalText = el.textContent;
       var finalHTML = el.innerHTML;
+      var finalText = el.textContent;
       var len = finalText.length;
+      // Reserve the final layout: a hidden copy occupies space, the scrambled
+      // text runs on an absolute overlay so the block never resizes / shifts.
+      el.style.position = 'relative';
+      el.innerHTML = '';
+      var spacer = document.createElement('span');
+      spacer.style.visibility = 'hidden';
+      spacer.setAttribute('aria-hidden', 'true');
+      spacer.innerHTML = finalHTML;
+      el.appendChild(spacer);
+      var overlay = document.createElement('span');
+      overlay.style.position = 'absolute';
+      overlay.style.inset = '0';
+      overlay.style.display = 'block';
+      overlay.setAttribute('aria-hidden', 'true');
+      el.appendChild(overlay);
       var start = null;
       var duration = 900;
-      function frame(ts) {
-        if (!start) start = ts;
-        var p = Math.min((ts - start) / duration, 1);
-        // build a scrambled version but preserve inner tags (e.g. the orange dot)
+      function buildScrambled(html, settled) {
         var out = '';
-        var settled = Math.floor(p * len); // chars resolved in order
         var charIdx = 0;
         var i = 0;
-        var html = finalHTML;
         while (i < html.length) {
           if (html[i] === '<') {
-            // copy the whole tag
             var end = html.indexOf('>', i);
             out += html.slice(i, end + 1);
             i = end + 1;
           } else {
-            // text char position
-            if (charIdx < settled) {
-              out += finalText[charIdx];
-            } else {
-              out += SCR[Math.floor(Math.random() * SCR.length)];
-            }
+            if (charIdx < settled) out += finalText[charIdx];
+            else out += SCR[Math.floor(Math.random() * SCR.length)];
             charIdx++;
             i++;
           }
         }
-        el.innerHTML = out;
+        return out;
+      }
+      function frame(ts) {
+        if (!start) start = ts;
+        var p = Math.min((ts - start) / duration, 1);
+        var settled = Math.floor(p * len);
+        overlay.innerHTML = buildScrambled(finalHTML, settled);
         if (p < 1) requestAnimationFrame(frame);
-        else el.innerHTML = finalHTML;
+        else {
+          // finish: restore the real content in place of spacer + overlay
+          el.innerHTML = finalHTML;
+          el.style.position = '';
+        }
       }
       requestAnimationFrame(frame);
     }
@@ -1329,6 +1344,69 @@ hafizdaffaw+contact@gmail.com
     } else {
       scrambles.forEach(scramble);
     }
+  }
+  /* ---------- elastic overscroll (rubber-band) ---------- */
+  var mainEl = document.querySelector('main');
+  if (mainEl && !reduceMotion) {
+    var over = 0;          // current stretch (px)
+    var overVel = 0;       // velocity for the spring
+    var spring = 0.12;     // stiffness
+    var damping = 0.72;    // how quickly it settles
+    var overRaf = null;
+    var reduce = ('matchMedia' in window) && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function overTick() {
+      overVel += (-over) * spring;
+      overVel *= damping;
+      over += overVel;
+      if (Math.abs(over) < 0.3 && Math.abs(overVel) < 0.3) {
+        over = 0;
+        mainEl.style.transform = 'translateY(0px)';
+        overRaf = null;
+        return;
+      }
+      mainEl.style.transform = 'translateY(' + over.toFixed(2) + 'px)';
+      overRaf = requestAnimationFrame(overTick);
+    }
+    function atTop() { return (window.scrollY || window.pageYOffset) <= 0; }
+    function atBottom() {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      return (window.scrollY || window.pageYOffset) >= h - 1;
+    }
+    window.addEventListener('wheel', function (e) {
+      if (e.deltaY < 0 && atTop()) {        // pull past the top
+        overVel += Math.min(-e.deltaY, 24);
+      } else if (e.deltaY > 0 && atBottom()) { // pull past the bottom
+        overVel += Math.min(e.deltaY, 24);
+      } else if (over !== 0) {
+        // let the spring rest when scrolling resumes normally
+      }
+      if (over !== 0 || (e.deltaY < 0 && atTop()) || (e.deltaY > 0 && atBottom())) {
+        if (overRaf === null) overRaf = requestAnimationFrame(overTick);
+      }
+    }, { passive: true });
+    // touch (mobile / trackpad momentum)
+    var touchStartY = 0;
+    window.addEventListener('touchstart', function (e) {
+      var touch = e.touches[0];
+      if (touch) touchStartY = touch.clientY;
+    }, { passive: true });
+    window.addEventListener('touchmove', function (e) {
+      var touch = e.touches[0];
+      if (!touch) return;
+      var dy = touch.clientY - touchStartY;
+      if (atTop() && dy > 0) {        // finger dragging down past the top
+        overVel += Math.min(dy * 0.5, 24);
+        if (overRaf === null) overRaf = requestAnimationFrame(overTick);
+      } else if (atBottom() && dy < 0) { // finger dragging up past the bottom
+        overVel += Math.min(-dy * 0.5, 24);
+        if (overRaf === null) overRaf = requestAnimationFrame(overTick);
+      }
+      touchStartY = touch.clientY;
+    }, { passive: true });
+    // release → spring back
+    window.addEventListener('touchend', function () {
+      if (overRaf === null && over !== 0) overRaf = requestAnimationFrame(overTick);
+    }, { passive: true });
   }
   /* safety net: never leave content hidden if a script throws */
   window.addEventListener('error', function () {
