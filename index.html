@@ -126,6 +126,7 @@
   .hl-spec .v{ font-size:.72rem; line-height:1.3; color:rgba(233,228,218,.78); font-weight:500; margin-top:.2rem; }
   .hl-num{ display:flex; width:1.6rem; height:1.6rem; flex-shrink:0; align-items:center; justify-content:center; border:1px solid var(--hl, rgba(255,255,255,.16)); background:rgba(10,10,11,.6); font-family:var(--font-geist-mono,monospace); font-size:.65rem; color:var(--hl, #9ed4d8); }
   .hl-dot{ width:5px; height:5px; border-radius:9999px; background:var(--hl, #9ed4d8); flex-shrink:0; }
+  @media (min-width:40rem){ .hl-five{ grid-template-columns:repeat(5,minmax(0,1fr)); } }
   /* ---------- homelab hotspots ---------- */
   .hl-photo-fig{ aspect-ratio:1/1; }
   .hl-photo-fig > img{ position:absolute; inset:0; height:100%; width:100%; }
@@ -553,6 +554,7 @@ Architecting scalable web solutions from low-level systems to cloud infrastructu
 <div class="hl-hot" data-hot="edge" style="--x:32%;--y:43%;--w:17%;--h:13%"><span class="hl-hot-box"></span><span class="hl-hot-label">orange pi zero 3</span></div>
 <div class="hl-hot" data-hot="edge" style="--x:36%;--y:28%;--w:25%;--h:12%"><span class="hl-hot-box"></span><span class="hl-hot-label">led matrix max7219</span></div>
 <div class="hl-hot" data-hot="edge" style="--x:49%;--y:39%;--w:6%;--h:11%" data-pos="right"><span class="hl-hot-box"></span><span class="hl-hot-label">dht22</span></div>
+<div class="hl-hot" data-hot="edge" style="--x:73%;--y:20%;--w:9%;--h:9%"><span class="hl-hot-box"></span><span class="hl-hot-label">buzzer</span></div>
 <div class="hl-hot" data-hot="switch" style="--x:46%;--y:65%;--w:21%;--h:10%"><span class="hl-hot-box"></span><span class="hl-hot-label">03 · mercusys</span></div>
 <div class="hl-hot" data-hot="ups" style="--x:13%;--y:61%;--w:21%;--h:32%"><span class="hl-hot-box"></span><span class="hl-hot-label">04 · prolink ups</span></div>
 <div class="hl-hot" data-hot="router" style="--x:42%;--y:17%;--w:34%;--h:8%" data-pos="bottom"><span class="hl-hot-box"></span><span class="hl-hot-label">05 · tplink openwrt</span></div>
@@ -600,11 +602,12 @@ Architecting scalable web solutions from low-level systems to cloud infrastructu
 </div>
 <span class="hl-tag flex items-center gap-2 text-tui-cyan"><span class="size-1.5 animate-pulse rounded-full bg-tui-cyan"></span>sensor gateway</span>
 </div>
-<div class="grid grid-cols-2 gap-px bg-white/[0.10] sm:grid-cols-4">
+<div class="grid grid-cols-2 gap-px bg-white/[0.10] hl-five">
 <div class="hl-spec"><p class="k">soc</p><p class="v">Allwinner H618</p></div>
 <div class="hl-spec"><p class="k" data-i18n="homelab.ram">ram</p><p class="v">2 GB</p></div>
 <div class="hl-spec"><p class="k">sensor</p><p class="v">DHT22</p></div>
 <div class="hl-spec"><p class="k">display</p><p class="v">LED MAX7219</p></div>
+<div class="hl-spec"><p class="k">output</p><p class="v">buzzer</p></div>
 </div>
 <div class="mt-1.5 flex items-center gap-3 border-t border-white/[0.07] pt-2">
 <span class="hl-dot"></span>
