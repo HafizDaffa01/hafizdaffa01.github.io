@@ -118,13 +118,13 @@
   .lightbox-media.lb-pdf{ width:100%; height:72vh; border:0; background:#0d0d0e; }
   .lightbox-media.rot-90{ transform:rotate(-90deg); }
   /* ---------- homelab cards ---------- */
-  .hl-card{ position:relative; border:1px solid rgba(255,255,255,.10); background:var(--background); padding:1.25rem; transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease; }
+  .hl-card{ position:relative; border:1px solid rgba(255,255,255,.10); background:var(--background); padding:.85rem .95rem; transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease; }
   .hl-card:hover{ border-color:rgba(233,228,218,.22); transform:translateY(-2px); box-shadow:0 18px 44px -18px rgba(0,0,0,.6); }
   .hl-tag{ border:1px solid rgba(255,255,255,.10); background:rgba(10,10,11,.7); padding:.3rem .6rem; font-family:var(--font-geist-mono,monospace); font-size:9px; letter-spacing:.14em; text-transform:uppercase; }
-  .hl-spec{ border:1px solid rgba(255,255,255,.10); background:rgba(13,13,14,.6); padding:.75rem 1rem; }
+  .hl-spec{ border:1px solid rgba(255,255,255,.10); background:rgba(13,13,14,.6); padding:.5rem .7rem; }
   .hl-spec .k{ font-family:var(--font-geist-mono,monospace); font-size:8px; letter-spacing:.16em; text-transform:uppercase; color:rgba(233,228,218,.35); }
-  .hl-spec .v{ font-size:.8rem; line-height:1.3; color:rgba(233,228,218,.78); font-weight:500; margin-top:.3rem; }
-  .hl-num{ display:flex; width:2rem; height:2rem; flex-shrink:0; align-items:center; justify-content:center; border:1px solid var(--hl, rgba(255,255,255,.16)); background:rgba(10,10,11,.6); font-family:var(--font-geist-mono,monospace); font-size:.65rem; color:var(--hl, #9ed4d8); }
+  .hl-spec .v{ font-size:.72rem; line-height:1.3; color:rgba(233,228,218,.78); font-weight:500; margin-top:.2rem; }
+  .hl-num{ display:flex; width:1.6rem; height:1.6rem; flex-shrink:0; align-items:center; justify-content:center; border:1px solid var(--hl, rgba(255,255,255,.16)); background:rgba(10,10,11,.6); font-family:var(--font-geist-mono,monospace); font-size:.65rem; color:var(--hl, #9ed4d8); }
   .hl-dot{ width:5px; height:5px; border-radius:9999px; background:var(--hl, #9ed4d8); flex-shrink:0; }
   /* ---------- homelab hotspots ---------- */
   .hl-photo-fig{ aspect-ratio:1/1; }
@@ -570,14 +570,14 @@ Architecting scalable web solutions from low-level systems to cloud infrastructu
 </figcaption>
 </figure>
 </div>
-<div class="flex flex-col gap-4" data-reveal>
+<div class="flex flex-col justify-between gap-3" data-reveal>
 <div class="hl-card" style="--hl:#ff6a2b" data-hot="server">
-<div class="mb-4 flex items-center justify-between gap-4">
+<div class="mb-2 flex items-center justify-between gap-4">
 <div class="flex items-center gap-3">
 <span class="hl-num">01</span>
 <div>
 <p class="font-mono text-[9px] uppercase tracking-[0.14em] text-foreground/35" data-i18n="homelab.server">server</p>
-<h3 class="ed-title text-xl text-foreground md:text-2xl">HP ProDesk SFF 600 G1</h3>
+<h3 class="ed-title text-lg text-foreground md:text-xl">HP ProDesk SFF 600 G1</h3>
 </div>
 </div>
 <span class="hl-tag text-tui-orange/80">proxmox ve</span>
@@ -590,12 +590,12 @@ Architecting scalable web solutions from low-level systems to cloud infrastructu
 </div>
 </div>
 <div class="hl-card" style="--hl:#9ed4d8" data-hot="edge">
-<div class="mb-4 flex items-center justify-between gap-4">
+<div class="mb-2 flex items-center justify-between gap-4">
 <div class="flex items-center gap-3">
 <span class="hl-num">02</span>
 <div>
 <p class="font-mono text-[9px] uppercase tracking-[0.14em] text-foreground/35">edge node</p>
-<h3 class="ed-title text-xl text-foreground md:text-2xl">Orange Pi Zero 3</h3>
+<h3 class="ed-title text-lg text-foreground md:text-xl">Orange Pi Zero 3</h3>
 </div>
 </div>
 <span class="hl-tag flex items-center gap-2 text-tui-cyan"><span class="size-1.5 animate-pulse rounded-full bg-tui-cyan"></span>sensor gateway</span>
@@ -606,19 +606,19 @@ Architecting scalable web solutions from low-level systems to cloud infrastructu
 <div class="hl-spec"><p class="k">sensor</p><p class="v">DHT22</p></div>
 <div class="hl-spec"><p class="k">display</p><p class="v">LED MAX7219</p></div>
 </div>
-<div class="mt-2 flex items-center gap-3 border-t border-white/[0.07] pt-3">
+<div class="mt-1.5 flex items-center gap-3 border-t border-white/[0.07] pt-2">
 <span class="hl-dot"></span>
 <p class="font-mono text-[9px] uppercase tracking-[0.14em] text-foreground/35">env monitoring · alarm buzzer</p>
 </div>
 </div>
-<div class="grid gap-4 sm:grid-cols-2">
+<div class="grid gap-3 sm:grid-cols-2">
 <div class="hl-card" style="--hl:#b7c9ac" data-hot="switch">
-<div class="mb-4 flex items-center justify-between gap-4">
+<div class="mb-2 flex items-center justify-between gap-4">
 <div class="flex items-center gap-3">
 <span class="hl-num">03</span>
 <div>
 <p class="font-mono text-[9px] uppercase tracking-[0.14em] text-foreground/35" data-i18n="homelab.switch">switch</p>
-<h3 class="ed-title text-xl text-foreground">Mercusys MS105G</h3>
+<h3 class="ed-title text-lg text-foreground">Mercusys MS105G</h3>
 </div>
 </div>
 </div>
@@ -629,12 +629,12 @@ Architecting scalable web solutions from low-level systems to cloud infrastructu
 </div>
 </div>
 <div class="hl-card" style="--hl:#e6b06a" data-hot="ups">
-<div class="mb-4 flex items-center justify-between gap-4">
+<div class="mb-2 flex items-center justify-between gap-4">
 <div class="flex items-center gap-3">
 <span class="hl-num">04</span>
 <div>
 <p class="font-mono text-[9px] uppercase tracking-[0.14em] text-foreground/35" data-i18n="homelab.ups">ups</p>
-<h3 class="ed-title text-xl text-foreground">prolink PRO700SFC</h3>
+<h3 class="ed-title text-lg text-foreground">prolink PRO700SFC</h3>
 </div>
 </div>
 </div>
@@ -650,12 +650,12 @@ Architecting scalable web solutions from low-level systems to cloud infrastructu
 <span class="hl-num">05</span>
 <div>
 <p class="font-mono text-[9px] uppercase tracking-[0.14em] text-foreground/35">router</p>
-<h3 class="ed-title text-xl text-foreground">TP-Link TL-WR840N</h3>
+<h3 class="ed-title text-lg text-foreground">TP-Link TL-WR840N</h3>
 </div>
 </div>
 <span class="hl-tag text-tui-orange/80">openwrt</span>
 </div>
-<div class="mt-4 grid grid-cols-2 gap-px bg-white/[0.10]">
+<div class="mt-2 grid grid-cols-2 gap-px bg-white/[0.10]">
 <div class="hl-spec"><p class="k">firmware</p><p class="v">OpenWRT</p></div>
 <div class="hl-spec"><p class="k">role</p><p class="v">edge gateway</p></div>
 </div>
