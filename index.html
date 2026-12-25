@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Hafiz Daffa Wahyutama — Portfolio | HDW</title>
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="%230a0a0b"/><text x="32" y="45" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="28" font-weight="700" text-anchor="middle" fill="%23e9e4da">hdw<tspan fill="%23ff6a2b">.</tspan></text></svg>' />
 <meta name="description" content="Portfolio of Hafiz Daffa Wahyutama (HDW) — full-stack developer, systems programmer, and tech enthusiast. Features Sulfur++ programming language, The Tinker's community, and projects in systems programming, IoT, and AI." />
 <!-- Google Search Console verification & keyword association -->
 <meta name="google-site-verification" content="YOUR_GOOGLE_VERIFICATION_CODE_HERE" />
@@ -1158,6 +1159,8 @@ hafizdaffaw+contact@gmail.com
     rails.forEach(function (rail, railIdx) {
       var originals = Array.prototype.slice.call(rail.children);
       if (originals.length === 0) return;
+      // don't auto-scroll short rails (fewer than 4 cards) — show them in place
+      if (originals.length < 4) return;
       var setHTML = originals.map(function (c) { return c.outerHTML; }).join('');
       var setW = rail.scrollWidth; // width of ONE set, measured before any copies
       // always have at least 2 full sets so there is content right after the reset point
