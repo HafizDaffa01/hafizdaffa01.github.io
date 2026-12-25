@@ -1359,24 +1359,39 @@ hafizdaffaw+contact@gmail.com
       });
     }
     function hlSet(key) { hlKey = key; hlApply(); }
-    hlFig.addEventListener('mouseenter', function () { hlHoverFig = true; hlApply(); });
-    hlFig.addEventListener('mouseleave', function () { hlHoverFig = false; hlKey = null; hlApply(); });
+    function hlIsTouch(e) { return e.pointerType === 'touch' || e.pointerType === 'pen'; }
+    // mouse hover: figure explore, hotspot focus (no per-spot leave → no grey flash)
+    hlFig.addEventListener('pointerenter', function (e) { if (hlIsTouch(e)) return; hlHoverFig = true; hlApply(); });
+    hlFig.addEventListener('pointerleave', function (e) {
+      if (hlIsTouch(e)) return;
+      hlHoverFig = false; hlPinned = false; hlKey = null; hlApply();
+    });
     hotSpots.forEach(function (spot) {
       var key = spot.getAttribute('data-hot');
-      spot.addEventListener('mouseenter', function () { hlSet(key); });
-      spot.addEventListener('mouseleave', function () { hlSet(null); });
-      spot.addEventListener('touchstart', function () { hlSet(hlKey === key ? null : key); }, { passive: true });
+      spot.addEventListener('pointerenter', function (e) { if (hlIsTouch(e)) return; hlSet(key); });
+      spot.addEventListener('click', function (e) {
+        e.stopPropagation();
+        hlSet(hlKey === key ? null : key);
+      });
     });
     hotCards.forEach(function (card) {
       var key = card.getAttribute('data-hot');
-      card.addEventListener('mouseenter', function () { hlSet(key); });
-      card.addEventListener('mouseleave', function () { hlSet(null); });
-      card.addEventListener('touchstart', function () { hlSet(hlKey === key ? null : key); }, { passive: true });
+      card.addEventListener('pointerenter', function (e) { if (hlIsTouch(e)) return; hlSet(key); });
+      card.addEventListener('pointerleave', function (e) { if (hlIsTouch(e)) return; hlSet(null); });
+      card.addEventListener('click', function (e) { hlSet(hlKey === key ? null : key); });
     });
-    // touch: tap the photo (not a hotspot) toggles showing all hotspots
+    // tap/click the photo (not a hotspot): reset focus, else toggle showing all hotspots
     hlFig.addEventListener('click', function (e) {
       if (e.target && e.target.closest && e.target.closest('.hl-hot')) return;
-      if (hlKey === null) { hlPinned = !hlPinned; hlApply(); }
+      if (hlKey !== null) { hlSet(null); return; }
+      hlPinned = !hlPinned; hlApply();
+    });
+    // clicking/tapping outside the homelab area resets any pinned/focused state
+    document.addEventListener('click', function (e) {
+      if (!hlPinned && hlKey === null && !hlHoverFig) return;
+      var inside = e.target && e.target.closest && e.target.closest('.hl-photo-fig, .hl-card');
+      if (inside) return;
+      hlKey = null; hlHoverFig = false; hlPinned = false; hlApply();
     });
   }
   /* ---------- elastic overscroll (rubber-band) ---------- */
