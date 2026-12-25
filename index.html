@@ -1369,6 +1369,7 @@ hafizdaffaw+contact@gmail.com
     hotSpots.forEach(function (spot) {
       var key = spot.getAttribute('data-hot');
       spot.addEventListener('pointerenter', function (e) { if (hlIsTouch(e)) return; hlSet(key); });
+      spot.addEventListener('pointerleave', function (e) { if (hlIsTouch(e)) return; hlSet(null); });
       spot.addEventListener('click', function (e) {
         e.stopPropagation();
         hlSet(hlKey === key ? null : key);
