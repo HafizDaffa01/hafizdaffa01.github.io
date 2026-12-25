@@ -1158,17 +1158,17 @@ hafizdaffaw+contact@gmail.com
     rails.forEach(function (rail) {
       var originals = Array.prototype.slice.call(rail.children);
       if (originals.length === 0) return;
-      // duplicate the whole set until there's enough content to overflow,
-      // so even short rails (e.g. 2025) loop infinitely without a gap
       var setHTML = originals.map(function (c) { return c.outerHTML; }).join('');
-      var copies = 1;
-      while (rail.scrollWidth <= rail.clientWidth && copies < 12) {
+      var setW = rail.scrollWidth; // width of ONE set, measured before any copies
+      // always have at least 2 full sets so there is content right after the reset point
+      rail.insertAdjacentHTML('beforeend', setHTML);
+      // keep copying until we can scroll through a full set before the end,
+      // so short rails (e.g. 2025) loop without visually stopping
+      var copies = 2;
+      while ((rail.scrollWidth - rail.clientWidth) < setW && copies < 24) {
         rail.insertAdjacentHTML('beforeend', setHTML);
         copies++;
       }
-      // ensure a clean even duplication for a seamless reset point
-      if (copies % 2 === 1) { rail.insertAdjacentHTML('beforeend', setHTML); copies++; }
-      var half = rail.scrollWidth / 2; // width of ONE symmetric half (even copies)
       var speed = 1.4; // px per frame — faster
       var paused = false;
       var visible = false;
@@ -1176,7 +1176,8 @@ hafizdaffaw+contact@gmail.com
       function tick() {
         if (visible && !paused) {
           rail.scrollLeft += speed;
-          if (rail.scrollLeft >= half) rail.scrollLeft = 0;
+          // reset after scrolling exactly one full set → seamless loop
+          if (rail.scrollLeft >= setW) rail.scrollLeft = 0;
         }
         raf = requestAnimationFrame(tick);
       }
